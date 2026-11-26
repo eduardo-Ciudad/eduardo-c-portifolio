@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-creme: #f5f0e8;
+  --color-creme-claro: #faf7f2;
+  --color-barra-janela: #f3eee6;
+  --color-tinta: #1a1a1a;
+  --color-texto-secundario: #4a4a4a;
+  --color-texto-meta: #5a5a5a;
+  --color-azul: #2563eb;
+  --color-azul-hover: #1d4ed8;
+  --color-azul-painel: #eaf0fc;
+  --color-azul-icone: #eff4ff;
+  --color-texto-painel: #3a4358;
+  --color-foto-placeholder: #e6ded1;
+  --color-grafite: #2b2d31;
+  --color-grafite-barra: #323438;
+  --color-mac-vermelho: #ff5f57;
+  --color-mac-amarelo: #febc2e;
+  --color-mac-verde: #28c840;
+  --color-borda: rgb(26 26 26 / 10%);
+  --color-borda-forte: rgb(26 26 26 / 16%);
+  --color-status-producao-fundo: #e7f5ec;
+  --color-status-producao-texto: #166534;
+  --color-status-beta-fundo: #eff4ff;
+  --color-status-beta-texto: #1e40af;
+  --color-status-pausado-fundo: #f1efe8;
+  --color-status-pausado-texto: #444441;
+  --color-codigo-palavra-chave: #c678dd;
+  --color-codigo-tipo: #e5c07b;
+  --color-codigo-funcao: #61afef;
+  --color-codigo-string: #98c379;
+  --color-codigo-comentario: #7f848e;
+  --color-codigo-texto: #abb2bf;
+  --shadow-discreta: 0 1px 3px rgb(28 28 28 / 6%);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-creme);
+  color: var(--color-tinta);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+a {
+  color: inherit;
+}
