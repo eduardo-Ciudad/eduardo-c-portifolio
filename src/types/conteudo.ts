@@ -23,7 +23,10 @@ export interface Certificacao {
   titulo: string;
   instituicao: string;
   emissao: string;
+  area: AreaCertificacao;
 }
+
+export type AreaCertificacao = "java-spring" | "arquitetura" | "infra" | "web";
 
 export interface PilarSkill {
   titulo: string;
@@ -35,4 +38,12 @@ export interface PilarSkill {
 export interface Numero {
   valor: string;
   legenda: string;
+}
+
+export interface Depoimento {
+  nome: string;
+  cargo: string;
+  empresa: string;
+  texto: string;
+  foto?: string;
 }
