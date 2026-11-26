@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { artigos } from "@/data/artigos";
+import { areasCertificacao } from "@/data/areasCertificacao";
 import { certificacoes } from "@/data/certificacoes";
 import { perfil } from "@/data/perfil";
 import { projetos } from "@/data/projetos";
@@ -22,6 +23,18 @@ describe("conteúdo do portfólio", () => {
   it("mantém os slugs dos projetos únicos", () => {
     const slugs = projetos.map(({ slug }) => slug);
     expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("usa somente os três status de projeto previstos", () => {
+    const statusEncontrados = new Set(projetos.map(({ status }) => status));
+    expect([...statusEncontrados].sort()).toEqual([...statusValidos].sort());
+  });
+
+  it("mantém projeto e duração em todo artigo sem destaque", () => {
+    for (const artigo of artigos.filter(({ destaque }) => !destaque)) {
+      expect(artigo.projeto).toBeTruthy();
+      expect(artigo.minutos).toBeGreaterThan(0);
+    }
   });
 
   it("usa HTTPS em todas as URLs de links, artigos e perfil", () => {
@@ -60,5 +73,11 @@ describe("conteúdo do portfólio", () => {
     const ordemDecrescente = [...timestamps].sort((a, b) => b - a);
 
     expect(timestamps).toEqual(ordemDecrescente);
+  });
+
+  it("mantém áreas válidas e pelo menos uma certificação em cada área", () => {
+    const areasValidas = areasCertificacao.map(({ id }) => id);
+    for (const certificacao of certificacoes) expect(areasValidas).toContain(certificacao.area);
+    for (const area of areasValidas) expect(certificacoes.some((certificacao) => certificacao.area === area)).toBe(true);
   });
 });
