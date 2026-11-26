@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "foto": "node scripts/otimizar-foto.mjs",
+    "github": "node scripts/atualizar-github.mjs",
+    "prebuild": "node scripts/atualizar-github.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -25,7 +28,8 @@
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "jsdom": "^29.1.1",
+    "happy-dom": "^21.0.4",
+    "sharp": "^0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.1"
