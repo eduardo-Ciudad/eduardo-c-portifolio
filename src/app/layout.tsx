@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { perfil } from "@/data/perfil";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -22,14 +24,41 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Eduardo Ciudad",
-  description: "Portfólio de Eduardo Ciudad, Desenvolvedor Backend Java.",
+  metadataBase: siteUrl,
+  title: "Eduardo Ciudad · Desenvolvedor Backend Java",
+  description: "Desenvolvedor backend Java em São José do Rio Preto. APIs REST com Spring Boot e PostgreSQL. Projetos, artigos técnicos e certificações.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    title: "Eduardo Ciudad · Desenvolvedor Backend Java",
+    description: "Desenvolvedor backend Java em São José do Rio Preto. APIs REST com Spring Boot e PostgreSQL. Projetos, artigos técnicos e certificações.",
+    siteName: "Portfólio de Eduardo Ciudad",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: perfil.nome,
+    jobTitle: perfil.cargo,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "São José do Rio Preto",
+      addressRegion: "SP",
+      addressCountry: "BR",
+    },
+    sameAs: [perfil.github, perfil.linkedin, perfil.ciudadlab],
+  };
+
   return (
     <html lang="pt-BR" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      </body>
     </html>
   );
 }
