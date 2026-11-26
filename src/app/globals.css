@@ -21,6 +21,11 @@
   --color-mac-vermelho: #ff5f57;
   --color-mac-amarelo: #febc2e;
   --color-mac-verde: #28c840;
+  --color-github-0: #ede8df;
+  --color-github-1: #c7d7f8;
+  --color-github-2: #8caef2;
+  --color-github-3: #4f80ec;
+  --color-github-4: #1d4ed8;
   --color-borda: rgb(26 26 26 / 10%);
   --color-borda-forte: rgb(26 26 26 / 16%);
   --color-status-producao-fundo: #e7f5ec;
@@ -38,21 +43,19 @@
   --shadow-discreta: 0 1px 3px rgb(28 28 28 / 6%);
 }
 
-html,
-body {
-  margin: 0;
-  background: var(--color-creme);
-  color: var(--color-tinta);
-}
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background: var(--color-creme);
+    color: var(--color-tinta);
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  font-family: var(--font-sans);
-}
-
-a {
-  color: inherit;
+  body {
+    font-family: var(--font-sans);
+  }
 }
