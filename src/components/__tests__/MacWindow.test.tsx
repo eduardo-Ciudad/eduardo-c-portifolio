@@ -25,4 +25,12 @@ describe("MacWindow", () => {
     expect(container.firstElementChild).toHaveClass("bg-grafite");
     expect(container.firstElementChild?.className).not.toBe(classesClaras);
   });
+
+  it("trunca visualmente um título longo e preserva o texto completo no atributo title", () => {
+    const titulo = "controle-financeiro-lab.vercel.app";
+    render(<MacWindow titulo={titulo} variante="claro">conteúdo</MacWindow>);
+
+    expect(screen.getByText(titulo)).toHaveClass("truncate");
+    expect(screen.getByText(titulo)).toHaveAttribute("title", titulo);
+  });
 });
