@@ -15,15 +15,16 @@ export function MacWindow({ titulo, variante, children, className = "" }: MacWin
 
   return (
     <div className={`overflow-hidden rounded-xl border shadow-discreta ${tema} ${className}`}>
-      <div className={`relative flex h-11 items-center px-4 ${barra}`}>
+      <div className={`grid h-11 grid-cols-[52px_minmax(0,1fr)_52px] items-center gap-x-3 px-4 ${barra}`}>
         <div className="flex gap-2" aria-hidden="true">
           <span aria-hidden="true" className="size-3 rounded-full bg-mac-vermelho" />
           <span aria-hidden="true" className="size-3 rounded-full bg-mac-amarelo" />
           <span aria-hidden="true" className="size-3 rounded-full bg-mac-verde" />
         </div>
-        <p className="pointer-events-none absolute inset-x-16 truncate text-center font-mono text-[11px] text-inherit sm:text-xs">
+        <p title={titulo} className="pointer-events-none min-w-0 truncate text-center font-mono text-[11px] text-inherit sm:text-xs">
           {titulo}
         </p>
+        <div aria-hidden="true" />
       </div>
       {children}
     </div>
