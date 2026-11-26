@@ -24,7 +24,7 @@ export default defineConfig({
         test: {
           name: "componentes",
           include: ["src/**/*.test.tsx"],
-          environment: "jsdom",
+          environment: "happy-dom",
         },
       },
     ],
