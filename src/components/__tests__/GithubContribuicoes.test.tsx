@@ -21,6 +21,25 @@ describe("GithubContribuicoes", () => {
     expect(screen.getByText("3.575")).toBeInTheDocument();
   });
 
+  it("usa a janela na variante grafite", () => {
+    render(<GithubContribuicoes dados={{ total: 3575, atualizadoEm: "2026-11-26", semanas: [] }} />);
+
+    expect(screen.getByText("github.com/eduardo-Ciudad").parentElement?.parentElement).toHaveClass("bg-grafite");
+  });
+
+  it("aplica a cor correspondente a cada nível de contribuição", () => {
+    const semanas: SemanaContribuicao[] = [{
+      dias: ([0, 1, 2, 3, 4] as const).map((nivel) => ({
+        data: `2026-11-${nivel + 1}`,
+        nivel,
+      })),
+    }];
+    render(<GithubContribuicoes dados={{ total: 5, atualizadoEm: "2026-11-26", semanas }} />);
+
+    const quadrados = screen.getByRole("img", { name: /Gráfico de contribuições/ }).children;
+    for (const nivel of [0, 1, 2, 3, 4]) expect(quadrados[nivel]).toHaveClass(`bg-github-${nivel}`);
+  });
+
   it("sem semanas mostra apenas o total e o link, sem grade", () => {
     render(<GithubContribuicoes dados={{ total: 3575, atualizadoEm: "2026-11-26", semanas: [] }} />);
 
