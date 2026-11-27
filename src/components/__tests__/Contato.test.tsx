@@ -8,7 +8,7 @@ describe("Contato", () => {
     render(<Contato />);
 
     expect(screen.getByRole("link", { name: new RegExp(perfil.email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) })).toHaveAttribute("href", `mailto:${perfil.email}`);
-    expect(screen.getByRole("link", { name: /\(17\) 99100-9238/ })).toHaveAttribute("href", perfil.whatsapp);
+    expect(screen.getByRole("link", { name: /\(17\) 99706-1100/ })).toHaveAttribute("href", perfil.whatsapp);
     expect(screen.getByRole("link", { name: /linkedin\.com\/in\/eduardociudadf/ })).toHaveAttribute("href", perfil.linkedin);
     expect(screen.getByRole("link", { name: /github\.com\/eduardo-Ciudad/ })).toHaveAttribute("href", perfil.github);
   });
