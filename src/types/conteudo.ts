@@ -8,6 +8,7 @@ export interface Projeto {
   stack: string[];
   dominioJanela: string;
   links: { site?: string; github?: string; artigos?: string };
+  image?: { src: string; alt: string };
 }
 
 export interface Artigo {
@@ -26,13 +27,13 @@ export interface Certificacao {
   area: AreaCertificacao;
 }
 
-export type AreaCertificacao = "java-spring" | "arquitetura" | "infra" | "web";
+export type AreaCertificacao = "java-spring" | "arquitetura" | "infra" | "web" | "ia";
 
 export interface PilarSkill {
   titulo: string;
   descricao: string;
   itens: string[];
-  icone: "codigo" | "banco" | "cadeado";
+  icone: "codigo" | "banco" | "cadeado" | "nuvem";
 }
 
 export interface Numero {

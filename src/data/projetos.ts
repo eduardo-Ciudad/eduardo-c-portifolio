@@ -8,6 +8,7 @@ export const projetos: Projeto[] = [
     descricao: "Plataforma de treino da redação do ENEM. A IA avalia o texto e o backend calcula a nota pela matriz do INEP. Planos Grátis e Pro cobrados pelo Stripe. 1.300+ testes e 26 migrations.",
     stack: ["Java 17", "Spring Boot", "PostgreSQL", "Flyway", "Gemini", "Stripe"],
     dominioJanela: "kellyacademy.com.br",
+    image: { src: "/img/projetos/kelly.webp", alt: "Tela de correção da Kelly Academy com nota por competência" },
     links: { site: "https://kellyacademy.com.br", github: "https://github.com/eduardo-Ciudad", artigos: "https://ciudadlab.com.br/blog" },
   },
   {
@@ -17,6 +18,7 @@ export const projetos: Projeto[] = [
     descricao: "Dashboard que lê dados do Google Analytics 4 dos sites de clientes e organiza os leads recebidos. Autenticação com Spring Security e JWT, deploy em Docker.",
     stack: ["Java", "Spring Boot", "Spring Security", "JWT", "Docker", "GA4 API"],
     dominioJanela: "radar.ciudadlab.com.br",
+    image: { src: "/img/projetos/radar.webp", alt: "Dashboard do Radar CiudadLab com leads e dados do Google Analytics" },
     links: { site: "https://radar.ciudadlab.com.br", github: "https://github.com/eduardo-Ciudad", artigos: "https://ciudadlab.com.br/blog" },
   },
   {
@@ -26,6 +28,7 @@ export const projetos: Projeto[] = [
     descricao: "E-commerce de cliente integrado ao Bling ERP. Sincroniza estoque e vendas da loja física, armazena 1.241 fotos no Cloudflare R2 e processa pagamentos pelo Mercado Pago.",
     stack: ["Java", "Spring Boot", "PostgreSQL", "Bling API", "Mercado Pago", "R2"],
     dominioJanela: "gabikidstore.com",
+    image: { src: "/img/projetos/gabikids.webp", alt: "Vitrine do e-commerce GabiKids com produtos da loja" },
     links: { site: "https://gabikidstore.com", artigos: "https://ciudadlab.com.br/blog" },
   },
   {
@@ -35,6 +38,7 @@ export const projetos: Projeto[] = [
     descricao: "Sistema multi-tenant de estoque, vendas e compras para um revendedor. Ledger append-only, verificação de e-mail, CI no GitHub Actions e 46+ testes. Deploy em VPS com Docker e Nginx.",
     stack: ["Java 17", "Spring Boot 3", "PostgreSQL", "Flyway", "JWT"],
     dominioJanela: "controle-financeiro-lab.vercel.app",
+    image: { src: "/img/projetos/controle-financeiro.webp", alt: "Tela do sistema de controle financeiro com estoque e vendas" },
     links: { site: "https://controle-financeiro-lab.vercel.app", github: "https://github.com/eduardo-Ciudad" },
   },
   {
@@ -44,6 +48,7 @@ export const projetos: Projeto[] = [
     descricao: "Coleta promoções do Mercado Livre com Playwright, enfileira no RabbitMQ, gera a descrição com Gemini e publica no Telegram usando o padrão outbox.",
     stack: ["Java", "Spring Boot", "RabbitMQ", "PostgreSQL", "Playwright", "Gemini"],
     dominioJanela: "github.com/eduardo-Ciudad",
+    image: { src: "/img/projetos/promobot.webp", alt: "Painel do PromoBot com promoções coletadas do Mercado Livre" },
     links: { github: "https://github.com/eduardo-Ciudad/promo-bot-mercadolivre" },
   },
 ];

@@ -25,4 +25,10 @@ describe("ProjetoCard", () => {
     expect(screen.queryByRole("link", { name: /Artigos/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
+
+  it("renderiza a imagem e o alt descritivo quando o projeto possui imagem", () => {
+    render(<ProjetoCard projeto={{ ...projeto, image: { src: "/img/projetos/teste.webp", alt: "Tela de teste do projeto" } }} />);
+
+    expect(screen.getByRole("img", { name: "Tela de teste do projeto" })).toHaveAttribute("src", expect.stringContaining("teste.webp"));
+  });
 });

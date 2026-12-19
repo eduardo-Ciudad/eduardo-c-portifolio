@@ -12,4 +12,5 @@ export const areasCertificacao: AreaCertificacaoDetalhe[] = [
   { id: "arquitetura", titulo: "Arquitetura", icone: "blocos", relacionado: "Projeto relacionado: Kelly Academy (arquitetura hexagonal)." },
   { id: "infra", titulo: "Infra e DevOps", icone: "terminal", relacionado: "Projetos relacionados: Radar e Controle Financeiro (Docker e Nginx em VPS)." },
   { id: "web", titulo: "Web", icone: "globo", relacionado: "Base de HTML, CSS e JavaScript." },
+  { id: "ia", titulo: "IA", icone: "codigo", relacionado: "Integrações de IA generativa em aplicações Java." },
 ];

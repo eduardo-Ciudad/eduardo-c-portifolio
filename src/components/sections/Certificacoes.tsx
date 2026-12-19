@@ -25,7 +25,7 @@ export function Certificacoes() {
           <a href={perfil.linkedin} className="shrink-0 text-sm font-semibold text-azul hover:text-azul-hover">Ver certificados no LinkedIn ↗</a>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-12 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
           {areasCertificacao.map((area) => {
             const cursos = certificacoes.filter((certificacao) => certificacao.area === area.id);
             const instituicoes = [...new Set(cursos.map(({ instituicao }) => instituicao))].join(" · ");

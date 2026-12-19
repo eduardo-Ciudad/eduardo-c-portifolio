@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import Image from "next/image";
 import { MacWindow } from "@/components/MacWindow";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -8,16 +6,15 @@ import type { Projeto } from "@/types/conteudo";
 const rotulosLinks = { site: "Site", github: "GitHub", artigos: "Artigos" } as const;
 
 export function ProjetoCard({ projeto }: { projeto: Projeto }) {
-  const imagem = `/img/projetos/${projeto.slug}.jpg`;
-  const temImagem = existsSync(join(process.cwd(), "public", imagem));
-
   return (
     <article className="flex h-full flex-col rounded-[18px] border border-borda bg-white p-3.5 pb-0 shadow-discreta transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-borda-forte">
       <MacWindow titulo={projeto.dominioJanela} variante="claro" className="rounded-[10px] shadow-none">
-        {temImagem ? (
-          <Image src={imagem} alt={`Tela do projeto ${projeto.nome}`} width={720} height={380} className="h-[190px] w-full object-cover" />
+        {projeto.image ? (
+          <div className="group aspect-[16/10] overflow-hidden border-b border-borda">
+            <Image src={projeto.image.src} alt={projeto.image.alt} width={1280} height={800} sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" loading="lazy" className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+          </div>
         ) : (
-          <div className="grid h-[190px] place-items-center bg-creme-claro px-6 text-center font-serif text-3xl font-semibold text-tinta/70">
+          <div className="grid aspect-[16/10] place-items-center bg-creme-claro px-6 text-center font-serif text-3xl font-semibold text-tinta/70">
             {projeto.nome}
           </div>
         )}

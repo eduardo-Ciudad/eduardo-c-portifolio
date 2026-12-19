@@ -34,6 +34,6 @@ describe("Referencias", () => {
 
   it("mostra a contagem atual do LinkedIn", () => {
     render(<Referencias />);
-    expect(screen.getByText("4.150+")).toBeInTheDocument();
+    expect(screen.getByText("4.500+")).toBeInTheDocument();
   });
 });

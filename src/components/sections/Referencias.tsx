@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { depoimentos } from "@/data/depoimentos";
 import { perfil } from "@/data/perfil";
+import { SEGUIDORES_LINKEDIN } from "@/data/numeros";
 
 export function Referencias() {
   const colunas = depoimentos.length > 0 ? "lg:grid-cols-3" : "lg:grid-cols-2";
@@ -19,7 +20,7 @@ export function Referencias() {
 
           <article className="flex min-h-72 flex-col rounded-[18px] border border-borda bg-white p-7 shadow-discreta">
             <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-azul">LINKEDIN</p>
-            <p className="mt-8 font-mono text-[40px] font-medium tracking-[-0.05em]">4.150+</p>
+            <p className="mt-8 font-mono text-[40px] font-medium tracking-[-0.05em]">{SEGUIDORES_LINKEDIN}</p>
             <p className="mt-4 text-[15px] leading-6 text-texto-secundario">seguidores. Publico sobre Java, Docker e arquitetura de software.</p>
             <a href={perfil.linkedin} className="mt-auto pt-8 text-sm font-semibold text-azul hover:text-azul-hover">Ver perfil ↗</a>
           </article>

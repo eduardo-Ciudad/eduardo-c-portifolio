@@ -1,3 +1,5 @@
+import fallbackContribuicoes from "@/data/github-contribuicoes.json";
+
 export type NivelGithub = "NONE" | "FIRST_QUARTILE" | "SECOND_QUARTILE" | "THIRD_QUARTILE" | "FOURTH_QUARTILE";
 export type NivelContribuicao = 0 | 1 | 2 | 3 | 4;
 
@@ -15,6 +17,14 @@ interface RespostaGithub {
     };
   };
 }
+
+export interface GithubContribuicoes {
+  total: number;
+  atualizadoEm: string;
+  semanas: SemanaContribuicao[];
+}
+
+export const GITHUB_REVALIDATE_SECONDS = 86400;
 
 export interface SemanaContribuicao {
   dias: Array<{ data: string; nivel: NivelContribuicao }>;
@@ -38,6 +48,29 @@ export function normalizarCalendario(resposta: RespostaGithub) {
     atualizadoEm: datas.sort().at(-1) ?? "",
     semanas,
   };
+}
+
+export async function buscarContribuicoesGithub(): Promise<GithubContribuicoes> {
+  const fallback = fallbackContribuicoes as GithubContribuicoes;
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return fallback;
+
+  const query = `query { user(login: "eduardo-Ciudad") { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionLevel } } } } } }`;
+
+  try {
+    const resposta = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": "portfolio-eduardo-ciudad" },
+      body: JSON.stringify({ query }),
+      next: { revalidate: GITHUB_REVALIDATE_SECONDS },
+    });
+    if (!resposta.ok) throw new Error(`GitHub respondeu ${resposta.status}`);
+    const corpo = await resposta.json();
+    if (corpo.errors?.length) throw new Error(corpo.errors.map(({ message }: { message: string }) => message).join("; "));
+    return normalizarCalendario(corpo as RespostaGithub);
+  } catch {
+    return fallback;
+  }
 }
 
 export function rotulosDeMes(semanas: SemanaContribuicao[]) {
